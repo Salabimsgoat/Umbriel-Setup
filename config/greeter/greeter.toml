@@ -1,0 +1,25 @@
+# Managed by Umbriel Setup — modelo para /var/lib/noctalia-greeter/greeter.toml
+# O valor é o Name= de /usr/share/wayland-sessions/umbriel.desktop.
+# A sessão anterior (ex.: Niri) continua selecionável na tela de login.
+[session]
+default = "Umbriel"
+
+[cursor]
+theme = "Bibata-Modern-Ice"
+size = 24
+
+[clock]
+position = "top-left"
+date_format = "%A, %d %B"
+time_font_size = 54
+date_font_size = 16
+
+[appearance]
+scheme = "Synced"
+theme_mode = "dark"
+
+[appearance.wallpaper]
+# __UMBRIEL_SETUP_WALLPAPER__
+fill_mode = "crop"
+tint = 0.3
+blur = 0.0

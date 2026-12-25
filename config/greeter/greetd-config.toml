@@ -1,0 +1,8 @@
+# Managed by Umbriel Setup — modelo para /etc/greetd/config.toml
+# Só é instalado com confirmação explícita de troca do gerenciador de login.
+[terminal]
+vt = 1
+
+[default_session]
+command = "/usr/bin/noctalia-greeter-session"
+user = "greeter"

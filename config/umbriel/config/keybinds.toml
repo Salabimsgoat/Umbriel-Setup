@@ -1,0 +1,86 @@
+# Managed by Umbriel Setup
+# Mod = Super na sessão nativa (DRM). Referência de ações:
+# https://docs.noctalia.dev/umbriel/actions/
+# Comandos do Noctalia conferidos na documentação IPC:
+# https://docs.noctalia.dev/noctalia/ipc/
+# Super+botão esquerdo move e Super+botão direito redimensiona (nativo,
+# sem bind de mouse aqui para não substituir o resize nativo).
+[keybinds]
+# Aplicativos e shell
+"Mod" = "spawn noctalia msg panel-toggle launcher"
+"Mod+Space" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
+"Mod+Return" = { action = "spawn xdg-terminal-exec", repeat = false }
+"Mod+E" = { action = "spawn luciole", repeat = false }
+"Mod+B" = { action = "spawn brave", repeat = false }
+"Mod+Shift+E" = { action = "spawn noctalia msg panel-toggle wallpaper", repeat = false }
+"Mod+S" = { action = "spawn noctalia msg panel-toggle control-center media", repeat = false }
+"Mod+Shift+S" = { action = "spawn noctalia msg settings-toggle", repeat = false }
+"Mod+V" = { action = "spawn noctalia msg panel-toggle clipboard", repeat = false }
+"Mod+X" = { action = "spawn noctalia msg panel-toggle control-center", repeat = false }
+"Mod+L" = { action = "spawn noctalia msg session lock", repeat = false }
+"Mod+Escape" = { action = "spawn noctalia msg panel-toggle session", repeat = false }
+"Mod+F1" = { action = "cheatsheet-toggle", repeat = false }
+"Alt+Tab" = { action = "spawn noctalia msg window-switcher hold", repeat = false }
+"Alt+Shift+Tab" = { action = "spawn noctalia msg window-switcher hold reverse", repeat = false }
+"Print" = { action = "spawn noctalia msg screenshot-region", repeat = false }
+"Mod+Print" = { action = "spawn noctalia msg screenshot-fullscreen", repeat = false }
+
+# Janelas e colunas
+"Mod+Q" = { action = "window-close", repeat = false }
+"Mod+F" = { action = "window-toggle-maximize", repeat = false }
+"Mod+Shift+F" = { action = "window-toggle-fullscreen", repeat = false }
+"Mod+T" = { action = "window-toggle-floating", repeat = false }
+"Mod+Shift+T" = { action = "window-focus-switch-floating", repeat = false }
+"Mod+P" = { action = "window-toggle-pinned", repeat = false }
+"Mod+R" = "window-cycle-primary-extent"
+"Mod+Shift+R" = "window-cycle-primary-extent-back"
+"Mod+Left" = "window-focus-or-output-left"
+"Mod+Right" = "window-focus-or-output-right"
+"Mod+Up" = "window-focus-or-output-up"
+"Mod+Down" = "window-focus-or-output-down"
+"Mod+Shift+Left" = "window-move-left"
+"Mod+Shift+Right" = "window-move-right"
+"Mod+Shift+Up" = "window-move-up"
+"Mod+Shift+Down" = "window-move-down"
+"Mod+Comma" = "window-consume-left"
+"Mod+Period" = "window-consume-right"
+"Mod+G" = { action = "column-toggle-tabbed", repeat = false }
+"Mod+Alt+Left" = "column-focus-tab-previous"
+"Mod+Alt+Right" = "column-focus-tab-next"
+# Jogos/clientes remotos: alterna a inibição de atalhos (captura do teclado).
+"Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
+
+# Workspaces no monitor focado
+"Mod+O" = { action = "overview-toggle", repeat = false }
+"Mod+Tab" = { action = "workspace-set-layout toggle", repeat = false }
+"Mod+WheelUp" = "workspace-previous"
+"Mod+WheelDown" = "workspace-next"
+"Mod+1" = { action = "workspace-switch --index 1", repeat = false }
+"Mod+2" = { action = "workspace-switch --index 2", repeat = false }
+"Mod+3" = { action = "workspace-switch --index 3", repeat = false }
+"Mod+4" = { action = "workspace-switch --index 4", repeat = false }
+"Mod+5" = { action = "workspace-switch --index 5", repeat = false }
+"Mod+6" = { action = "workspace-switch --index 6", repeat = false }
+"Mod+7" = { action = "workspace-switch --index 7", repeat = false }
+"Mod+8" = { action = "workspace-switch --index 8", repeat = false }
+"Mod+9" = { action = "workspace-switch --index 9", repeat = false }
+"Mod+Shift+1" = "window-move-to-workspace --index 1"
+"Mod+Shift+2" = "window-move-to-workspace --index 2"
+"Mod+Shift+3" = "window-move-to-workspace --index 3"
+"Mod+Shift+4" = "window-move-to-workspace --index 4"
+"Mod+Shift+5" = "window-move-to-workspace --index 5"
+"Mod+Shift+6" = "window-move-to-workspace --index 6"
+"Mod+Shift+7" = "window-move-to-workspace --index 7"
+"Mod+Shift+8" = "window-move-to-workspace --index 8"
+"Mod+Shift+9" = "window-move-to-workspace --index 9"
+
+# Teclas de mídia/brilho via Noctalia (OSD + MPRIS), válidas com tela travada
+"XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
+"XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
+"XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
+"XF86AudioMicMute" = { action = "spawn noctalia msg mic-mute", allow_when_locked = true, repeat = false }
+"XF86AudioPlay" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
+"XF86AudioNext" = { action = "spawn noctalia msg media next", allow_when_locked = true }
+"XF86AudioPrev" = { action = "spawn noctalia msg media previous", allow_when_locked = true }
+"XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
+"XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }

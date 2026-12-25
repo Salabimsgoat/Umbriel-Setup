@@ -1,0 +1,22 @@
+# Managed by Umbriel Setup
+[input]
+# Super+arrastar (botão esquerdo) move a janela e Super+arrastar com o
+# botão direito redimensiona: comportamento nativo do Umbriel, sem bind
+# de MouseLeft/MouseRight aqui (um bind substituiria o resize nativo).
+tiled_edge_resize = true
+middle_click_paste = false
+client_window_drag = true
+
+# Layout do teclado segue o keymap do sistema (não forçar aqui).
+[input.keyboard]
+repeat_delay = 300
+repeat_rate = 30
+
+[input.touchpad]
+tap = true
+natural_scroll = true
+
+[input.cursor]
+theme = "Bibata-Modern-Ice"
+size = 24
+hide_when_typing = true

@@ -1,0 +1,10 @@
+# Managed by Umbriel Setup
+# O Noctalia fornece as cores; deixar o esquema em Auto no Luciole.
+[browser]
+view_mode = "grid"
+grid_icon_size = 64
+density = "comfortable"
+show_preview = false
+always_show_tab_bar = false
+operations_button = "busy"
+background_opacity = 1.0

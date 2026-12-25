@@ -1,0 +1,83 @@
+# Managed by Umbriel Setup
+# Perfil leve do Noctalia para a sessão Umbriel.
+[shell]
+clipboard_image_action_command = "noctalia msg annotate {path}"
+launch_apps_as_systemd_services = true
+polkit_agent = true
+settings_show_advanced = true
+
+# Não sincronizar com o Greeter automaticamente: trocar a tela de login
+# é uma decisão explícita, nunca um efeito colateral.
+[shell.greeter_sync]
+auto_sync = false
+
+[shell.panel]
+open_near_click_control_center = false
+transparency_mode = "soft"
+control_center_placement = "floating"
+control_center_position = "top_right"
+session_placement = "floating"
+session_position = "center"
+wallpaper_placement = "floating"
+
+[shell.launcher]
+app_grid = true
+default_view = "all"
+search_position = "top"
+width = 680
+
+[shell.window_switcher]
+mru = true
+
+[shell.screenshot]
+annotate = true
+copy_to_clipboard = true
+save_to_file = true
+
+[weather]
+enabled = false
+
+[accessibility]
+ui_scale = 1.0
+
+[system.monitor]
+gpu_poll_seconds = 5
+
+[wallpaper]
+directory = "/usr/share/wallpapers/cachyos-wallpapers"
+transition = ["fade"]
+transition_duration = 300
+
+[wallpaper.default]
+# __UMBRIEL_SETUP_WALLPAPER__
+
+[lockscreen]
+blur_intensity = 0.0
+transition = ["fade"]
+transition_duration = 200
+
+[theme]
+mode = "dark"
+source = "wallpaper"
+wallpaper_scheme = "m3-content"
+
+[theme.templates]
+builtin_ids = ["umbriel", "luciole", "kitty", "gtk3", "gtk4", "qt"]
+
+[[control_center.shortcuts]]
+type = "wifi"
+
+[[control_center.shortcuts]]
+type = "bluetooth"
+
+[[control_center.shortcuts]]
+type = "caffeine"
+
+[[control_center.shortcuts]]
+type = "dark_mode"
+
+[[control_center.shortcuts]]
+type = "wallpaper"
+
+[[control_center.shortcuts]]
+type = "system"

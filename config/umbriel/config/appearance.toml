@@ -1,0 +1,17 @@
+# Managed by Umbriel Setup
+# Perfil leve para GPU antiga (ex.: Intel HD Graphics 3000): sem blur.
+[appearance]
+border_width = 2
+corner_radius = 10
+prefer_no_csd = true
+# Fullscreen opaco: jogo/stream em tela cheia não compõe o desktop atrás.
+opaque_fullscreen = true
+
+[colors.border]
+focused = "#4fd9e5"
+unfocused = "#3c494a"
+
+[appearance.blur]
+# Interruptor mestre: false desliga todo o blur, inclusive pedidos de apps.
+enabled = false
+client_requests = false

@@ -1,0 +1,4 @@
+# Managed by Umbriel Setup — só é instalado se ainda não existir
+# ~/.config/noctalia/config.toml (config existente é preservada).
+[include]
+files = ["config/umbriel/desktop.toml"]

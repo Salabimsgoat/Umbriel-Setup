@@ -1,0 +1,20 @@
+# Managed by Umbriel Setup
+[general]
+mod_key = "Super"
+show_cheatsheet = false
+# XWayland ligado: jogos/apps X11 (Minecraft antigo, launchers) continuam
+# funcionando. Resolução nativa evita borrão em telas com escala.
+xwayland = true
+xwayland_native_resolution = true
+xwayland_xsettings = true
+attach_modal_dialogs = true
+focus_on_activate = false
+# Noctalia sobe só nesta sessão (não via autostart global, para não
+# duplicar na sessão existente, ex.: Niri).
+autostart = ["noctalia"]
+
+[environment]
+# Seleciona o perfil Umbriel do Noctalia sem mexer no perfil de outra sessão.
+CACHYOS_NOCTALIA_PROFILE = "umbriel"
+QT_QPA_PLATFORMTHEME = "xdgdesktopportal"
+# __UMBRIEL_SETUP_LIBVA__

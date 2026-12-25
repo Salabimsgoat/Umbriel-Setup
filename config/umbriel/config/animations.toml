@@ -1,0 +1,42 @@
+# Managed by Umbriel Setup
+# Animações curtas e leves para hardware antigo / 8 GB de RAM.
+[animation]
+enabled = true
+duration_ms = 140
+curve = "easeout"
+
+[animation.windows_in]
+style = "popin"
+scale = 0.98
+duration_ms = 110
+curve = "easeout"
+
+[animation.windows_out]
+style = "popin"
+scale = 0.98
+duration_ms = 90
+curve = "easeout"
+
+[animation.windows_move]
+curve = "spring:1,900"
+
+[animation.windows_resize]
+curve = "spring:1,1000"
+
+[animation.workspaces]
+style = "slide"
+curve = "spring:1,900"
+
+[animation.overview]
+curve = "spring:1,900"
+workspace_curve = "spring:1,1100"
+
+[animation.scratchpad]
+dim = 0.35
+blur = false
+
+[animation.dialogs]
+dim = 0.2
+
+[animation.layers]
+enabled = false
