@@ -21,3 +21,13 @@ match.title = '^Picture[- ]in[- ]Picture$'
 default_floating = true
 default_maximize = false
 default_position = { anchor = "bottom_right", x = 16, y = 16 }
+
+# Gaming: jogos e clientes remotos abrem maximizados e opacos (sem custo
+# de transparência/blur na HD 3000). Fullscreen continua no Super+Shift+F.
+[[window_rule]]
+match.app_id = '^(org\.prismlauncher\.PrismLauncher|prismlauncher|Minecraft.*)$'
+default_maximize = true
+
+[[window_rule]]
+match.app_id = '^(brave-browser|brave|chromium)$'
+default_maximize = false

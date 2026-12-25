@@ -10,6 +10,7 @@ MANIFEST="$STATE_DIR/manifest.tsv"
 DRY_RUN=0
 ASSUME_YES=0
 REMOVE_PACKAGES=0
+PURGE_STATE=0
 
 usage() {
   cat <<'EOF'
@@ -17,6 +18,7 @@ Uso: bash uninstall.sh [opções]
   --dry-run          mostrar o que seria restaurado/removido, sem alterar
   --yes              confirmar a restauração (não confirma remoção de pacotes)
   --remove-packages  também remover os pacotes principais (pergunta separada)
+  --purge-state      ao final, apagar backups/logs/manifesto arquivado (pergunta separada)
   -h, --help         esta ajuda
 EOF
 }
@@ -25,6 +27,7 @@ for arg in "$@"; do
     --dry-run) DRY_RUN=1 ;;
     --yes) ASSUME_YES=1 ;;
     --remove-packages) REMOVE_PACKAGES=1 ;;
+    --purge-state) PURGE_STATE=1 ;;
     -h|--help) usage; exit 0 ;;
     *) echo "Opção desconhecida: $arg" >&2; usage >&2; exit 2 ;;
   esac
@@ -161,4 +164,12 @@ fi
 # Arquiva o manifesto para uma segunda execução não repetir o trabalho.
 mv "$MANIFEST" "$MANIFEST.uninstalled-$TIMESTAMP"
 log "Manifesto arquivado. Log: $LOG_FILE"
+if [ "$PURGE_STATE" -eq 1 ]; then
+  if ask_default_no "Apagar backups, logs e manifesto em $STATE_DIR? (sem volta)"; then
+    rm -rf "$STATE_DIR"
+    printf 'Estado apagado: %s\n' "$STATE_DIR"
+  else
+    log "Estado mantido em $STATE_DIR."
+  fi
+fi
 log "Desinstalação concluída. Reinicie ou troque de sessão quando quiser."

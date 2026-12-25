@@ -12,6 +12,7 @@ STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/umbriel-setup"
 MANIFEST="$STATE_DIR/manifest.tsv"
 
 DRY_RUN=0
+CHECK_ONLY=0
 ASSUME_YES=0
 CONFIG_ONLY=0
 SWITCH_DM=0
@@ -22,6 +23,7 @@ usage() {
   cat <<'EOF'
 Uso: bash install.sh [opções]
   --dry-run               mostrar o plano sem alterar nada
+  --check                 só preflight: sistema, hardware, disco, sessão e pacotes (não altera nada)
   --yes                   confirmar pacotes/preparação (NÃO troca o login nem reinicia)
   --config-only           só implantar configurações do usuário (sem pacotes/sudo)
   --switch-login-manager  após validar, habilitar greetd+Noctalia Greeter no próximo boot
@@ -33,6 +35,7 @@ EOF
 while [ $# -gt 0 ]; do
   case "$1" in
     --dry-run) DRY_RUN=1 ;;
+    --check) CHECK_ONLY=1; DRY_RUN=1 ;;
     --yes) ASSUME_YES=1 ;;
     --config-only|--skip-packages) CONFIG_ONLY=1 ;;
     --switch-login-manager) SWITCH_DM=1 ;;
@@ -76,7 +79,8 @@ if [ "$DRY_RUN" -eq 0 ]; then
   mkdir -p "$STATE_DIR" || { echo "Não consegui criar $STATE_DIR" >&2; exit 1; }
   : > "$LOG_FILE"
 fi
-log "== Umbriel Setup — instalação =="
+VERSION="$(cat "$SCRIPT_DIR/VERSION" 2>/dev/null || echo dev)"
+log "== Umbriel Setup v$VERSION — instalação =="
 [ "$DRY_RUN" -eq 1 ] && log "(dry-run: nada será alterado)"
 log "Log: $LOG_FILE"
 log "Sessão atual preservada: ${XDG_CURRENT_DESKTOP:-desconhecida} (${XDG_SESSION_TYPE:-?}) — ~/.config/niri não é tocado."
@@ -112,6 +116,32 @@ elif printf '%s' "$GPU_INFO" | grep -qiE 'AMD|ATI|Radeon'; then
   log "GPU AMD: VA-API pela Mesa. Vulkan não será forçado."
 elif printf '%s' "$GPU_INFO" | grep -qi 'NVIDIA'; then
   warn "GPU NVIDIA detectada: o driver atual não será alterado por este instalador."
+fi
+
+# --- Preflight ---------------------------------------------------------------
+FREE_MB="$(df -Pm "$HOME" 2>/dev/null | awk 'NR==2 {print $4}')"
+[ -n "$FREE_MB" ] && log "Espaço livre em $HOME: ${FREE_MB} MB"
+if [ -n "$FREE_MB" ] && [ "$FREE_MB" -lt 3072 ] && [ "$CONFIG_ONLY" -eq 0 ]; then
+  warn "menos de 3 GB livres: pacotes (Brave, Prism, Umbriel) podem não caber."
+fi
+CURRENT_DM="nenhum detectado"
+if [ -L /etc/systemd/system/display-manager.service ]; then
+  CURRENT_DM="$(basename "$(readlink /etc/systemd/system/display-manager.service)")"
+fi
+log "Gerenciador de login atual: $CURRENT_DM (só muda com confirmação explícita)"
+[ -e /var/lib/pacman/db.lck ] && warn "/var/lib/pacman/db.lck existe: outro pacman pode estar rodando."
+if [ "$CHECK_ONLY" -eq 1 ]; then
+  if command -v pacman >/dev/null 2>&1; then
+    log "Conferindo pacotes nos repositórios (somente leitura)..."
+    for pkg in umbriel noctalia noctalia-greeter luciole brave-bin prismlauncher; do
+      if pacman -Si "$pkg" >/dev/null 2>&1; then log "  ok: $pkg"; else warn "pacote não encontrado: $pkg"; fi
+    done
+  else
+    warn "pacman não encontrado nesta máquina; pacotes não conferidos."
+  fi
+  log ""
+  log "Preflight concluído: nada foi alterado. Para instalar: bash install.sh"
+  exit 0
 fi
 
 # --- Pacotes ------------------------------------------------------------------

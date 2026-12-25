@@ -66,6 +66,7 @@ Dentro da pasta do repositório clonado pelo bootstrap:
 
 ```bash
 bash test.sh
+bash install.sh --check
 bash install.sh --dry-run
 ```
 
@@ -180,3 +181,15 @@ de conclusão no terminal. Seu relatório final ao usuário deve separar:
   em jogo.
 - **Próxima decisão dele**: trocar ou não o gerenciador de login e quando
   reiniciar/trocar de sessão. Aguarde a confirmação; não execute sem ela.
+
+Checklist obrigatório do relatório final (marque cada item como
+provado / falhou / só hardware físico prova):
+
+- [ ] Pacotes instalados a partir dos repositórios oficiais
+- [ ] `umbriel config validate` e `noctalia config validate` sem erro
+- [ ] Atalhos Super+E/B/F, Super+Shift+F/E/S e Super+S na config implantada
+- [ ] Blur desligado e animações leves confirmados na config
+- [ ] Sessão anterior (ex.: Niri) preservada e selecionável no login
+- [ ] Greeter preparado; troca de login feita só se o usuário confirmou
+- [ ] Backups, manifesto e logs em `~/.local/state/umbriel-setup/`
+- [ ] Erros, avisos e incompatibilidades listados sem maquiagem

@@ -19,7 +19,7 @@ TMP_ROOT="$(mktemp -d)"
 trap 'rm -rf "$TMP_ROOT"' EXIT
 
 echo "== Estrutura e sintaxe =="
-for file in bootstrap.sh install.sh prompt.md test.sh uninstall.sh README.md; do
+for file in bootstrap.sh install.sh prompt.md test.sh uninstall.sh README.md VERSION CHANGELOG.md; do
   check "existe $file" test -f "$SCRIPT_DIR/$file"
 done
 check "existe config/" test -d "$SCRIPT_DIR/config"
@@ -68,6 +68,8 @@ check "layout scrolling nativo" grep -q 'mode = "scrolling"' \
   "$SCRIPT_DIR/config/umbriel/config/layout.toml"
 check "XWayland ligado" grep -q 'xwayland = true' \
   "$SCRIPT_DIR/config/umbriel/config/general.toml"
+check "bootstrap embute o SHA-256 do install.sh atual" bash -c \
+  "grep -q \"INSTALL_SHA256=\\\"$(sha256sum "$SCRIPT_DIR/install.sh" | awk '{print $1}')\\\"\" '$SCRIPT_DIR/bootstrap.sh'"
 check "prompt tem cabeçalho esperado" \
   grep -q '^# Umbriel Setup — Prompt para o OpenCode' "$SCRIPT_DIR/prompt.md"
 
@@ -76,7 +78,7 @@ FIXTURE="$TMP_ROOT/fixture-repo"
 mkdir -p "$FIXTURE"
 cp -a "$SCRIPT_DIR/bootstrap.sh" "$SCRIPT_DIR/install.sh" "$SCRIPT_DIR/prompt.md" \
       "$SCRIPT_DIR/test.sh" "$SCRIPT_DIR/uninstall.sh" "$SCRIPT_DIR/README.md" \
-      "$SCRIPT_DIR/config" "$FIXTURE/"
+      "$SCRIPT_DIR/VERSION" "$SCRIPT_DIR/CHANGELOG.md" "$SCRIPT_DIR/config" "$FIXTURE/"
 [ -f "$SCRIPT_DIR/SHA256SUMS" ] && cp -a "$SCRIPT_DIR/SHA256SUMS" "$FIXTURE/"
 git -C "$FIXTURE" init -q
 git -C "$FIXTURE" add -A
@@ -241,6 +243,18 @@ check "config do Noctalia do usuário continua lá" \
   grep -q 'preservar' "$INSTALL_HOME/.config/noctalia/config.toml"
 check "greeter.toml criado pelo instalador removido" \
   bash -c "test ! -e '$SYSTEM_ROOT/var/lib/noctalia-greeter/greeter.toml'"
+
+CHECK_HOME="$TMP_ROOT/check-home"; mkdir -p "$CHECK_HOME"
+if HOME="$CHECK_HOME" XDG_CONFIG_HOME="$CHECK_HOME/.config" XDG_STATE_HOME="$CHECK_HOME/.local/state" \
+   UMBRIEL_SETUP_OS_RELEASE="$CACHYOS_OS_RELEASE" \
+   bash "$SCRIPT_DIR/install.sh" --check >"$TMP_ROOT/check.log" 2>&1; then
+  ok "install --check conclui (preflight)"
+else
+  bad "install --check conclui (preflight)"; sed 's/^/    /' "$TMP_ROOT/check.log"
+fi
+check "--check não cria arquivos" bash -c "test -z \"\$(find '$CHECK_HOME' -type f)\""
+check "--check informa o gerenciador de login atual" \
+  grep -q "Gerenciador de login atual" "$TMP_ROOT/check.log"
 
 echo ""
 echo "Resultado: $PASS passaram, $FAIL falharam."

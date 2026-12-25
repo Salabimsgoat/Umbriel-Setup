@@ -1,5 +1,7 @@
 # Umbriel Setup — instalador automatizado para CachyOS
 
+Versão atual: **1.1.0** (veja `CHANGELOG.md`).
+
 Instalador do **Umbriel** (compositor Wayland) + **Noctalia Shell** +
 **Noctalia Greeter** no CachyOS, otimizado para hardware antigo
 (Intel Core i5-2450M, Intel HD Graphics 3000, 8 GB de RAM) com foco em
@@ -75,6 +77,7 @@ animações leves e fullscreen opaco para a GPU antiga.
 Uso direto, sem OpenCode:
 
 ```bash
+bash install.sh --check     # preflight somente leitura (hardware, disco, pacotes)
 bash install.sh --dry-run   # plano, sem alterar nada
 bash install.sh             # instalar (pede autorização para o sudo)
 bash test.sh                # testes dos scripts
@@ -109,6 +112,8 @@ test.sh        testes dos scripts em diretórios temporários
 uninstall.sh   restaura backups e remove o que foi implantado
 config/        configurações do Umbriel, Noctalia, Luciole, portal e Greeter
 SHA256SUMS     hashes dos arquivos do repositório
+VERSION        versão atual
+CHANGELOG.md   histórico de versões
 ```
 
 ## Créditos e referências
