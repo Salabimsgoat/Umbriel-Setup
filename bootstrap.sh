@@ -67,7 +67,7 @@ confirm() {
 
 download() { # download <url> <destino>
   if [[ "$1" == https://* ]]; then
-    curl -fsSL --proto '=https' --tlsv1.2 -o "$2" "$1"
+    curl -fsSL --retry 3 --retry-delay 2 --retry-all-errors --proto '=https' --tlsv1.2 -o "$2" "$1"
   elif [[ "$1" == file://* && -n "${UMBRIEL_SETUP_RAW_BASE:-}" ]]; then
     # Somente para os testes locais (test.sh), via variável explícita.
     curl -fsSL -o "$2" "$1"

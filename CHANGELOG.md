@@ -10,6 +10,7 @@
 - Regras de janela para gaming: Prism Launcher/Minecraft abrem maximizados.
 - `uninstall.sh --purge-state`: apaga backups/logs/manifesto só com
   confirmação separada.
+- Downloads do bootstrap com retry (o raw do GitHub devolve 503 transitório).
 - `VERSION` e este changelog; testes cobrindo os itens novos.
 
 ## 1.0.0 — 2026-12-24
